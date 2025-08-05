@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jujutsu Kaisen - Juego de Memoria</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Jujutsu Kaisen Memory</h1>
+            <div id="timer-container">
+                Tiempo: <span id="time">60</span>s
+            </div>
+        </header>
+        <main>
+            <div id="game-board"></div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal-container hidden">
+        <div class="modal-content">
+            <img id="modal-img" src="" alt="Resultado del juego">
+            <h2 id="modal-message"></h2>
+            <button id="restart-button">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

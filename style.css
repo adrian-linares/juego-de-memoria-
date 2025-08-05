@@ -1,0 +1,200 @@
+/* Estilos Generales y Fondo */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2c0b0e, #8c1d25, #d93b3b, #f2a65a);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 3rem;
+    color: #ffebcd;
+    text-shadow: 2px 2px 8px rgba(255, 100, 100, 0.7);
+    margin-bottom: 20px;
+}
+
+#timer-container {
+    font-size: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Tablero de Juego */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    perspective: 1000px; /* Perspectiva para el efecto 3D */
+}
+
+/* Estilo de las Cartas */
+.card {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    transform: scale(0.9);
+    opacity: 0.5;
+    cursor: default;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(255, 107, 107, 0.5);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.card-front, .card-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reverso de la carta */
+.card-back {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%); /* Para Safari */
+}
+
+.card-back img {
+    width: 80%;
+    height: auto;
+}
+
+/* Frontal de la carta (personaje) */
+.card-front {
+    background-color: rgba(255, 228, 196, 0.9);
+    transform: rotateY(180deg);
+    border: 2px solid #ffaf40;
+}
+
+.card-front img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Animación Hover */
+.card:not(.flipped):not(.matched):hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255, 165, 0, 0.7);
+}
+
+
+/* Modal de Fin de Juego */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s;
+}
+
+.modal-container.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #a73737, #7a2828);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #ffaf40;
+    box-shadow: 0 0 30px #ffaf40;
+    animation: slideIn 0.5s forwards;
+}
+
+.modal-content img {
+    max-width: 250px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 2.5rem;
+    color: #ffebcd;
+    margin: 0;
+}
+
+#restart-button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #d9534f;
+    border: 2px solid #ffaf40;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#restart-button:hover {
+    background-color: #c9302c;
+    transform: scale(1.05);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* Diseño Responsivo */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .card {
+        width: 70px;
+        height: 70px;
+    }
+
+    #game-board {
+        gap: 10px;
+    }
+}
